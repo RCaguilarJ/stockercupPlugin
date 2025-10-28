@@ -1,0 +1,459 @@
+/* ===== CLEAN LEADERBOARD CSS - NO CONFLICTS ===== */
+* {
+  box-sizing: border-box;
+}
+
+/* Base container - se adapta al contenido */
+.golf-leaderboard-container {
+  max-width: 100% !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  max-height: 466px !important;
+  overflow-y: auto !important;
+  padding: 0 !important;
+  position: relative !important;
+  margin: 0 !important;
+  display: block !important;
+}
+
+/* En pantallas grandes hacer que el leaderboard escale proporcionalmente.
+   Usamos clamp() para mantener una anchura que crece con el viewport pero
+   no se vuelva excesiva en pantallas enormes (2500px). También escalamos
+   la altura máxima para mantener la proporción visual. */
+@media (min-width: 900px) {
+  .golf-leaderboard-container {
+    /* Anchura: entre 520px y 900px, con un valor preferido en vw */
+    max-width: clamp(520px, 22vw, 900px) !important;
+    width: 100% !important;
+    margin: 40px auto !important; /* separacion vertical, centrado horizontal */
+    /* Altura máxima escalable para pantallas grandes */
+    max-height: clamp(466px, 46vh, 900px) !important;
+    overflow-y: auto !important;
+  }
+}
+
+/* Eliminar scroll del listado interno */
+#golf-leaderboard-list {
+  max-height: none !important;
+  overflow-y: visible !important;
+}
+
+/* Base card styles */
+.golf-leaderboard-card,
+.leaderboard-card {
+  margin: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+
+/* Snackbar styles */
+.golf-snackbar {
+  position: fixed !important;
+  bottom: 20px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  background-color: #182A53 !important;
+  color: #ffffff !important;
+  padding: 14px 24px !important;
+  border-radius: 4px !important;
+  font-size: 14px !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif !important;
+  box-shadow: 0 3px 5px -1px rgba(0,0,0,.2), 0 6px 10px 0 rgba(0,0,0,.14), 0 1px 18px 0 rgba(0,0,0,.12) !important;
+  z-index: 9999 !important;
+  min-width: 280px !important;
+  max-width: 568px !important;
+  text-align: center !important;
+  opacity: 0 !important;
+  transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out !important;
+  pointer-events: none !important;
+}
+
+.golf-snackbar.show {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+.golf-leaderboard-container .golf-snackbar {
+  /* Ensure snackbar is fixed to the viewport and not positioned relative to the
+     leaderboard container. This prevents it from moving when the leaderboard
+     or page is scrolled. */
+  position: fixed !important;
+  bottom: 20px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 10000 !important;
+  pointer-events: auto !important;
+}
+
+/* ============================================================
+   RESPONSIVE LAYOUT - MOBILE FIRST
+   ============================================================ */
+
+/* MOBILE: Pantallas pequeñas (< 700px) - 4 columnas sin THRU */
+@media (max-width: 700px) {
+  .golf-leaderboard-container .golf-leaderboard-card .card-content,
+  .golf-leaderboard-container .leaderboard-card .card-content,
+  .golf-leaderboard-card .card-content,
+  .leaderboard-card .card-content {
+    display: grid !important;
+    grid-template-columns: 12% 15% 53% 20% !important;
+    column-gap: 0px !important;
+    row-gap: 0px !important;
+    padding: 10px 8px !important;
+    align-items: center !important;
+    justify-items: center !important;
+    min-height: 60px !important;
+    width: 100% !important;
+  }
+
+  .golf-leaderboard-container .golf-leaderboard-card .position-box,
+  .golf-leaderboard-container .leaderboard-card .position-box,
+  .golf-leaderboard-card .position-box,
+  .leaderboard-card .position-box {
+    font-size: clamp(0.9em, 3vw, 1em) !important;
+    justify-self: center !important;
+    text-align: center !important;
+    width: 100% !important;
+  }
+
+  .golf-leaderboard-container .golf-leaderboard-card .leaderboard-img,
+  .golf-leaderboard-container .golf-leaderboard-card .avatar-initials,
+  .golf-leaderboard-container .leaderboard-card .leaderboard-img,
+  .golf-leaderboard-container .leaderboard-card .avatar-initials,
+  .golf-leaderboard-card .leaderboard-img,
+  .golf-leaderboard-card .avatar-initials,
+  .leaderboard-card .leaderboard-img,
+  .leaderboard-card .avatar-initials {
+    width: clamp(36px, 8vw, 42px) !important;
+    height: clamp(36px, 8vw, 42px) !important;
+    justify-self: center !important;
+    border-radius: 50% !important;
+    margin: 0 !important;
+  }
+
+  .golf-leaderboard-container .golf-leaderboard-card .name,
+  .golf-leaderboard-container .leaderboard-card .name,
+  .golf-leaderboard-card .name,
+  .leaderboard-card .name {
+    font-size: clamp(0.85em, 2.5vw, 0.95em) !important;
+    justify-self: center !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .golf-leaderboard-container .golf-leaderboard-card .score,
+  .golf-leaderboard-container .leaderboard-card .score,
+  .golf-leaderboard-card .score,
+  .leaderboard-card .score {
+    font-size: clamp(0.9em, 3vw, 1em) !important;
+    justify-self: center !important;
+    text-align: center !important;
+    width: 100% !important;
+  }
+
+  /* Mostrar THRU en mobile: aparecer debajo del SCORE y centrado */
+  .golf-leaderboard-container .golf-leaderboard-card .score,
+  .golf-leaderboard-container .leaderboard-card .score,
+  .golf-leaderboard-card .score,
+  .leaderboard-card .score {
+    font-size: clamp(0.9em, 3vw, 1em) !important;
+    justify-self: center !important;
+    text-align: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 4px !important;
+    width: 100% !important;
+  }
+
+  .golf-leaderboard-container .golf-leaderboard-card .thru,
+  .golf-leaderboard-container .leaderboard-card .thru,
+  .golf-leaderboard-card .thru,
+  .leaderboard-card .thru {
+    display: block !important;
+    grid-column: 4 !important;
+    font-size: clamp(0.7em, 2.2vw, 0.85em) !important;
+    color: #888 !important;
+    text-align: center !important;
+    justify-self: center !important;
+    margin-top: 2px !important;
+    width: 100% !important;
+  }
+}
+
+/* TABLET: Pantallas medianas (445px - 700px) - Ajuste del diseño mobile */
+@media (min-width: 445px) and (max-width: 700px) {
+  .golf-leaderboard-container .golf-leaderboard-card .card-content,
+  .golf-leaderboard-container .leaderboard-card .card-content,
+  .golf-leaderboard-card .card-content,
+  .leaderboard-card .card-content {
+    display: grid !important;
+    grid-template-columns: 10% 13% 57% 20% !important;
+    column-gap: 0px !important;
+    row-gap: 0px !important;
+    padding: 12px 10px !important;
+    align-items: center !important;
+    justify-items: center !important;
+    min-height: 70px !important;
+    width: 100% !important;
+  }
+
+  .golf-leaderboard-container .golf-leaderboard-card .position-box,
+  .golf-leaderboard-container .leaderboard-card .position-box,
+  .golf-leaderboard-card .position-box,
+  .leaderboard-card .position-box {
+    font-size: clamp(0.95em, 2.5vw, 1.05em) !important;
+    justify-self: center !important;
+    text-align: center !important;
+    width: 100% !important;
+  }
+
+  .golf-leaderboard-container .golf-leaderboard-card .leaderboard-img,
+  .golf-leaderboard-container .golf-leaderboard-card .avatar-initials,
+  .golf-leaderboard-container .leaderboard-card .leaderboard-img,
+  .golf-leaderboard-container .leaderboard-card .avatar-initials,
+  .golf-leaderboard-card .leaderboard-img,
+  .golf-leaderboard-card .avatar-initials,
+  .leaderboard-card .leaderboard-img,
+  .leaderboard-card .avatar-initials {
+    width: clamp(42px, 7vw, 50px) !important;
+    height: clamp(42px, 7vw, 50px) !important;
+    justify-self: center !important;
+    border-radius: 50% !important;
+    margin: 0 !important;
+  }
+
+  .golf-leaderboard-container .golf-leaderboard-card .name,
+  .golf-leaderboard-container .leaderboard-card .name,
+  .golf-leaderboard-card .name,
+  .leaderboard-card .name {
+    font-size: clamp(0.9em, 2.2vw, 1em) !important;
+    justify-self: center !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .golf-leaderboard-container .golf-leaderboard-card .score,
+  .golf-leaderboard-container .leaderboard-card .score,
+  .golf-leaderboard-card .score,
+  .leaderboard-card .score {
+    font-size: clamp(0.95em, 2.5vw, 1.05em) !important;
+    justify-self: center !important;
+    text-align: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 3px !important;
+    width: 100% !important;
+  }
+
+  /* Mostrar THRU debajo del SCORE en tablet */
+  .golf-leaderboard-container .golf-leaderboard-card .thru,
+  .golf-leaderboard-container .leaderboard-card .thru,
+  .golf-leaderboard-card .thru,
+  .leaderboard-card .thru {
+    display: block !important;
+    grid-column: 4 !important;
+    font-size: clamp(0.75em, 1.8vw, 0.85em) !important;
+    color: #888 !important;
+    text-align: center !important;
+    justify-self: center !important;
+    margin-top: 2px !important;
+    width: 100% !important;
+  }
+}
+
+/* DESKTOP: Pantallas grandes (> 700px) - 4 columnas con THRU debajo de SCORE */
+@media (min-width: 701px) {
+  .golf-leaderboard-container {
+    height: auto !important;
+    min-height: auto !important;
+  }
+
+  .golf-leaderboard-container .golf-leaderboard-card .card-content,
+  .golf-leaderboard-container .leaderboard-card .card-content,
+  .golf-leaderboard-card .card-content,
+  .leaderboard-card .card-content {
+    display: grid !important;
+    grid-template-columns: 12% 15% 53% 20% !important;
+    column-gap: 0px !important;
+    row-gap: 0px !important;
+    padding: 18px 12px !important;
+    align-items: center !important;
+    justify-items: center !important;
+    min-height: 95px !important;
+    width: 100% !important;
+  }
+
+  .golf-leaderboard-container .golf-leaderboard-card .position-box,
+  .golf-leaderboard-container .leaderboard-card .position-box,
+  .golf-leaderboard-card .position-box,
+  .leaderboard-card .position-box {
+    font-size: clamp(1em, 1.8vw, 1.15em) !important;
+    justify-self: center !important;
+    text-align: center !important;
+    width: 100% !important;
+  }
+
+  .golf-leaderboard-container .golf-leaderboard-card .leaderboard-img,
+  .golf-leaderboard-container .golf-leaderboard-card .avatar-initials,
+  .golf-leaderboard-container .leaderboard-card .leaderboard-img,
+  .golf-leaderboard-container .leaderboard-card .avatar-initials,
+  .golf-leaderboard-card .leaderboard-img,
+  .golf-leaderboard-card .avatar-initials,
+  .leaderboard-card .leaderboard-img,
+  .leaderboard-card .avatar-initials {
+    width: clamp(52px, 5vw, 66px) !important;
+    height: clamp(52px, 5vw, 66px) !important;
+    justify-self: center !important;
+    border-radius: 50% !important;
+    margin: 0 !important;
+  }
+
+  .golf-leaderboard-container .golf-leaderboard-card .name,
+  .golf-leaderboard-container .leaderboard-card .name,
+  .golf-leaderboard-card .name,
+  .leaderboard-card .name {
+    font-size: clamp(0.95em, 1.6vw, 1.1em) !important;
+    justify-self: center !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .golf-leaderboard-container .golf-leaderboard-card .score,
+  .golf-leaderboard-container .leaderboard-card .score,
+  .golf-leaderboard-card .score,
+  .leaderboard-card .score {
+    font-size: clamp(1em, 1.8vw, 1.15em) !important;
+    justify-self: center !important;
+    text-align: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 4px !important;
+    width: 100% !important;
+  }
+
+  /* Mostrar THRU debajo del SCORE en desktop */
+  .golf-leaderboard-container .golf-leaderboard-card .thru,
+  .golf-leaderboard-container .leaderboard-card .thru,
+  .golf-leaderboard-card .thru,
+  .leaderboard-card .thru {
+    display: block !important;
+    grid-column: 4 !important;
+    font-size: clamp(0.75em, 1.4vw, 0.9em) !important;
+    color: #888 !important;
+    text-align: center !important;
+    justify-self: center !important;
+    margin-top: 3px !important;
+    width: 100% !important;
+  }
+}
+
+/* Ajuste para pantallas muy grandes (> 1200px) */
+@media (min-width: 1201px) {
+  .golf-leaderboard-container .golf-leaderboard-card .leaderboard-img,
+  .golf-leaderboard-container .golf-leaderboard-card .avatar-initials,
+  .golf-leaderboard-container .leaderboard-card .leaderboard-img,
+  .golf-leaderboard-container .leaderboard-card .avatar-initials,
+  .golf-leaderboard-card .leaderboard-img,
+  .golf-leaderboard-card .avatar-initials,
+  .leaderboard-card .leaderboard-img,
+  .leaderboard-card .avatar-initials {
+    width: 60px !important;
+    height: 60px !important;
+  }
+
+  .golf-leaderboard-container .golf-leaderboard-card .card-content,
+  .golf-leaderboard-container .leaderboard-card .card-content,
+  .golf-leaderboard-card .card-content,
+  .leaderboard-card .card-content {
+    min-height: 100px !important;
+    padding: 20px 14px !important;
+  }
+}
+
+/* Override final: asegurar centrado perfecto de POS | AVATAR | NAME | SCORE
+   y que THRU quede debajo del SCORE (centrado). Use selectors con !important
+   para evitar estilos externos que rompan la alineación. */
+.golf-leaderboard-container .golf-leaderboard-card .card-content,
+.golf-leaderboard-container .leaderboard-card .card-content,
+.golf-leaderboard-card .card-content,
+.leaderboard-card .card-content {
+  justify-items: center !important;
+  align-items: center !important;
+  display: grid !important;
+}
+
+.golf-leaderboard-container .golf-leaderboard-card .position-box,
+.golf-leaderboard-container .leaderboard-card .position-box,
+.golf-leaderboard-card .position-box,
+.leaderboard-card .position-box,
+.golf-leaderboard-container .golf-leaderboard-card .leaderboard-img,
+.golf-leaderboard-container .leaderboard-card .leaderboard-img,
+.golf-leaderboard-card .leaderboard-img,
+.leaderboard-card .leaderboard-img,
+.golf-leaderboard-container .golf-leaderboard-card .avatar-initials,
+.golf-leaderboard-container .leaderboard-card .avatar-initials,
+.golf-leaderboard-card .avatar-initials,
+.leaderboard-card .avatar-initials,
+.golf-leaderboard-container .golf-leaderboard-card .name,
+.golf-leaderboard-container .leaderboard-card .name,
+.golf-leaderboard-card .name,
+.leaderboard-card .name,
+.golf-leaderboard-container .golf-leaderboard-card .score,
+.golf-leaderboard-container .leaderboard-card .score,
+.golf-leaderboard-card .score,
+.leaderboard-card .score,
+.golf-leaderboard-container .golf-leaderboard-card .thru,
+.golf-leaderboard-container .leaderboard-card .thru,
+.golf-leaderboard-card .thru,
+.leaderboard-card .thru {
+  justify-self: center !important;
+  text-align: center !important;
+  align-self: center !important;
+}
+
+/* Asegurar que SCORE y THRU formen una columna centrada */
+.golf-leaderboard-container .golf-leaderboard-card .score,
+.golf-leaderboard-container .leaderboard-card .score,
+.golf-leaderboard-card .score,
+.leaderboard-card .score {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+}
+
+/* Forzar que THRU ocupe la misma columna del SCORE en tamaños medios/grandes */
+@media (min-width: 445px) {
+  .golf-leaderboard-container .golf-leaderboard-card .thru,
+  .golf-leaderboard-container .leaderboard-card .thru,
+  .golf-leaderboard-card .thru,
+  .leaderboard-card .thru {
+    grid-column: 4 !important;
+    display: block !important;
+  }
+}
+
+/* Score color classes */
+.score.negative { color: #e74c3c !important; }
+.score.positive { color: #27ae60 !important; }
+.score.even { color: #333 !important; }
+
+/* 
+Test */
